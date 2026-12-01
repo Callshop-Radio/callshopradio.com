@@ -73,6 +73,22 @@ export function entryLabel(entry: TimetableEntry): string {
  * live broadcast that is running right now gets the pink treatment and the
  * LIVE badge.
  */
+/**
+ * Calendar day of `date` in the browser's time zone. The popup reads its `day`
+ * as a local date, so every caller that opens a day must build the key here.
+ */
+export function localDateKey(date: Date): string {
+	return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+/** True while `entry` is on air at `at`, replays included. */
+export function isAiring(entry: TimetableEntry, at: Date): boolean {
+	const start = new Date(entry.startsAt).getTime();
+	const end = new Date(entry.endsAt).getTime();
+	const time = at.getTime();
+	return start <= time && end > time;
+}
+
 export function isLiveEntry(entry: TimetableEntry): boolean {
 	return entry.kind === "live" && entry.onAir === true;
 }

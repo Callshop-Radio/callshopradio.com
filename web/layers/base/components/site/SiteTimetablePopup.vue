@@ -3,7 +3,9 @@ import {
 	entryLabel,
 	entrySubline,
 	fetchTimetable,
+	isAiring,
 	isLiveEntry,
+	localDateKey,
 	minutesOfDay,
 	scheduleDay,
 	scheduleRange,
@@ -76,10 +78,6 @@ function windowFor() {
 
 let requestId = 0;
 
-function localDateKey(date: Date) {
-	return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(2, "0")}`;
-}
-
 async function load() {
 	const id = ++requestId;
 	loading.value = true;
@@ -147,10 +145,7 @@ const nowTop = computed(
 // The entry that is running right now gets a subtle highlight, distinct from a
 // real live show (which stays pink).
 function isRunning(entry: TimetableEntry) {
-	const start = new Date(entry.startsAt).getTime();
-	const end = new Date(entry.endsAt).getTime();
-	const at = now.value.getTime();
-	return at >= start && at < end;
+	return isAiring(entry, now.value);
 }
 
 // The time indicator belongs to today only. On any other day it would claim a

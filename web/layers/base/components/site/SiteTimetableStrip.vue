@@ -3,7 +3,9 @@ import {
 	entryLabel,
 	entrySubline,
 	fetchTimetable,
+	isAiring,
 	isLiveEntry,
+	localDateKey,
 	scheduleRange,
 	type TimetableEntry,
 	upcoming,
@@ -107,15 +109,12 @@ function go(entry: TimetableEntry) {
 	// The manager's set link points at a manager route (/sets/<id>) that the
 	// website does not serve. Until the manager emits a site path, a card opens
 	// the schedule popup on that day instead of navigating into a 404.
-	openPopup("day", new Date(entry.startsAt).toISOString().slice(0, 10));
+	openPopup("day", localDateKey(new Date(entry.startsAt)));
 }
 
 /** The set that is airing right now, including replays. */
 function isCurrent(entry: TimetableEntry): boolean {
-	const start = new Date(entry.startsAt).getTime();
-	const end = new Date(entry.endsAt).getTime();
-	const at = now.value.getTime();
-	return start <= at && end > at;
+	return isAiring(entry, now.value);
 }
 </script>
 
