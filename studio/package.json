@@ -36,7 +36,7 @@
     "sanity-plugin-media": "^6.0.9",
     "sanity-plugin-mux-input": "^3.0.0",
     "styled-components": "^6.5.3",
-    "vite": "8.3.1"
+    "vite": "8.3.8"
   },
   "devDependencies": {
     "@types/react": "^19.3.0",
