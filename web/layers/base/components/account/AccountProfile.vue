@@ -109,7 +109,7 @@ onMounted(load);
 
 <template>
 	<div class="profile">
-		<p v-if="state === 'loading'" class="profile__state">�</p>
+		<p v-if="state === 'loading'" class="profile__state">…</p>
 		<p v-else-if="state === 'error'" class="profile__state">
 			{{ copy.unavailable }}
 		</p>

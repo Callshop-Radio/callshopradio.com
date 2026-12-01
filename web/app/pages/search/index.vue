@@ -778,7 +778,7 @@ onUnmounted(() => {
   width: 100%;
   padding: var(--big-padding) var(--base-padding);
   text-align: center;
-  border-bottom: 1px solid var(--color-text-light, rgba(0, 0, 0, 0.1));
+  border-bottom: 1px solid var(--color-line);
 
   .hero-content {
     max-width: var(--page-max-width);
@@ -875,7 +875,7 @@ onUnmounted(() => {
   .loading-spinner {
     width: 20px;
     height: 20px;
-    border: 2px solid var(--color-text-light, rgba(0, 0, 0, 0.1));
+    border: 2px solid var(--color-line);
     border-top-color: var(--color-text);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
@@ -970,7 +970,7 @@ onUnmounted(() => {
   right: 0;
   margin-top: 8px;
   background: var(--color-bg);
-  border: 1px solid var(--color-text-light, rgba(0, 0, 0, 0.15));
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-surface);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
   overflow-y: auto;
@@ -986,7 +986,7 @@ onUnmounted(() => {
   padding: 8px var(--big-padding);
   background: color-mix(in srgb, var(--color-text) 5%, transparent);
   border: none;
-  border-bottom: 1px solid var(--color-text-light, rgba(0, 0, 0, 0.1));
+  border-bottom: 1px solid var(--color-line);
   font-size: var(--text-m);
   font-family: var(--font-text);
   color: var(--color-text-light);
@@ -1084,7 +1084,7 @@ onUnmounted(() => {
 .tag-filters-section {
   margin-top: var(--big-padding);
   padding-top: var(--base-padding);
-  border-top: 1px solid var(--color-text-light, rgba(0, 0, 0, 0.1));
+  border-top: 1px solid var(--color-line);
 }
 
 .tag-filter-row {
@@ -1098,7 +1098,7 @@ onUnmounted(() => {
   width: 100%;
   padding: 10px 16px;
   background: transparent;
-  border: 1px solid var(--color-text-light, rgba(0, 0, 0, 0.15));
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-pill-sm);
   font-size: var(--text-m);
   font-family: var(--font-text);
@@ -1148,7 +1148,7 @@ onUnmounted(() => {
 .tag-chip {
   padding: 6px 14px;
   background: var(--color-bg);
-  border: 1px solid var(--color-text-light, rgba(0, 0, 0, 0.2));
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-pill);
   font-size: var(--text-m);
   font-family: var(--font-text);
@@ -1236,7 +1236,7 @@ onUnmounted(() => {
   align-items: flex-start;
   padding: var(--big-padding);
   background: var(--color-bg);
-  border: 1px solid var(--color-text-light, rgba(0, 0, 0, 0.1));
+  border: 1px solid var(--color-line);
   border-radius: var(--radius-media);
   text-decoration: none;
   transition: all 0.2s ease;

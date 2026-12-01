@@ -1,4 +1,4 @@
-﻿import { defineStore } from "pinia";
+import { defineStore } from "pinia";
 import { ref } from "vue";
 import type { SetPlayable } from "~~/layers/base/utils/setPlayable";
 import type {

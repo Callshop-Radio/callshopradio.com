@@ -49,7 +49,6 @@ interface LiveGate {
 const LIBRETIME_BASE = "https://libretime.callshopradio.com";
 const ICECAST_URL = "https://icecast.callshopradio.com/status-json.xsl";
 const WIEN_URL = "https://wien.callshopradio.com/api/live-info-v2?days=7";
-const LIVE_GATE_URL = "https://air.callshopradio.live/api/public/live";
 
 // LibreTime is offline during the PHP zero-day transition. It answers 403 with
 // an HTML error page; normalize anything that is not a JSON object to null so
@@ -85,6 +84,7 @@ const deriveOnAirLight = (
 export default defineCachedEventHandler(
 	async (): Promise<StreamStatusResponse> => {
 		const config = useRuntimeConfig();
+		const liveGateUrl = `${String(config.managerBaseUrl).replace(/\/+$/, "")}/api/public/live`;
 		const libretimeHeaders: Record<string, string> = {
 			"Content-Type": "application/json",
 		};
@@ -99,7 +99,7 @@ export default defineCachedEventHandler(
 			),
 			fetchJson<IcecastStatus>(ICECAST_URL),
 			fetchJson<LibreTimeLiveInfo>(WIEN_URL),
-			fetchJson<LiveGate>(LIVE_GATE_URL),
+			fetchJson<LiveGate>(liveGateUrl),
 		]);
 
 		return {

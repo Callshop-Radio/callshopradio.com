@@ -919,7 +919,7 @@ watch(
     .loading-spinner {
       width: 24px;
       height: 24px;
-      border: 2px solid var(--color-text-light, rgba(0, 0, 0, 0.1));
+      border: 2px solid var(--color-line);
       border-top-color: var(--color-text);
       border-radius: 50%;
       animation: spin 0.8s linear infinite;

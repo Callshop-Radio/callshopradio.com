@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, onUnmounted, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import {
 	registerFormWormTarget,
 	unregisterFormWormTarget,
@@ -26,8 +26,18 @@ const shiftY = computed(() =>
 	props.page === "pool" ? Math.round(props.shift * 5) : 0,
 );
 
-onMounted(() => registerFormWormTarget(wormEl.value));
-onUnmounted(() => unregisterFormWormTarget(wormEl.value));
+// Unregister the element that was registered. By `onUnmounted` Vue has already
+// set `wormEl` to null, so the path stayed in the shared set and kept getting
+// written on every frame after each visit.
+let registered: SVGPathElement | null = null;
+onMounted(() => {
+	registered = wormEl.value;
+	registerFormWormTarget(registered);
+});
+onBeforeUnmount(() => {
+	unregisterFormWormTarget(registered);
+	registered = null;
+});
 </script>
 
 <template>

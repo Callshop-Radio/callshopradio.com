@@ -85,8 +85,13 @@ const INCOMING = [
 	{ name: "Oskar", body: "höre zum ersten mal rein, sehr schön hier" },
 ];
 
+// Polling is shared: every mounted consumer (popup, button) holds one
+// reference, and the loop runs while at least one is mounted. `pollLoop` is
+// true while a request or a timer is pending, so a remount during a request
+// does not start a second loop.
 let pollTimer: ReturnType<typeof setTimeout> | null = null;
-let polling = false;
+let pollLoop = false;
+let pollers = 0;
 
 const timeOf = (iso: string) => {
 	const date = new Date(iso);
@@ -420,6 +425,7 @@ export const useChatRoom = () => {
 	};
 
 	const poll = async () => {
+		pollTimer = null;
 		try {
 			const data = await $fetch<Parameters<typeof applyState>[0]>(
 				"/api/chat/state",
@@ -434,7 +440,9 @@ export const useChatRoom = () => {
 		} catch {
 			// Keep the last visible state; retry on the slower interval.
 		}
-		pollTimer = setTimeout(poll, 3000);
+		// The last consumer may have unmounted while the request was in flight.
+		if (pollers > 0) pollTimer = setTimeout(poll, 3000);
+		else pollLoop = false;
 	};
 
 	if (real) {
@@ -442,15 +450,18 @@ export const useChatRoom = () => {
 			if (account.sessionState === "unknown") {
 				account.loadSession().catch(() => {});
 			}
-			if (polling) return;
-			polling = true;
+			pollers += 1;
+			if (pollLoop) return;
+			pollLoop = true;
 			loadPacks().catch(() => {});
 			poll();
 		});
 		onBeforeUnmount(() => {
-			polling = false;
-			if (pollTimer) clearTimeout(pollTimer);
+			pollers -= 1;
+			if (pollers > 0 || !pollTimer) return;
+			clearTimeout(pollTimer);
 			pollTimer = null;
+			pollLoop = false;
 		});
 	}
 

@@ -506,7 +506,7 @@ onUnmounted(() => {
   letter-spacing: -0.01em;
   max-width: 100%;
   overflow-wrap: anywhere;
-  text-wrap: balance;
+  text-wrap: balance;
 
   &__link {
     color: var(--color-text);

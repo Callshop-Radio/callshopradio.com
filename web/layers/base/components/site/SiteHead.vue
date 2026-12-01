@@ -1,4 +1,4 @@
-﻿<script setup>
+<script setup>
 import { useMainStore } from "~/stores/mainStore";
 
 const { locale: _locale, locales: _locales } = useI18n();

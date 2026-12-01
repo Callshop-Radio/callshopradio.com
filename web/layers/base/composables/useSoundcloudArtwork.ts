@@ -1,4 +1,4 @@
-﻿import { useMainStore } from "~/stores/mainStore";
+import { useMainStore } from "~/stores/mainStore";
 import { usePlayerController } from "~~/layers/base/composables/usePlayerController";
 
 // Shared SoundCloud artwork + playback helper (item-argument form).

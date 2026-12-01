@@ -1,12 +1,15 @@
 // Public schedule, proxied from the Show Manager.
 //
-// The manager owns the schedule truth (`/api/public/timetable`); the site never
-// reads LibreTime for this again. Cached briefly so a landing strip, a navbar
-// dropdown and a popup that open together cost one origin call.
-
-const TIMETABLE_URL = "https://air.callshopradio.live/api/public/timetable";
+// The manager owns the schedule truth (`/api/public/timetable` on
+// `runtimeConfig.managerBaseUrl`); the site never reads LibreTime for this
+// again. Cached briefly so a landing strip, a navbar dropdown and a popup that
+// open together cost one origin call.
 
 export default defineEventHandler(async (event) => {
+	const base = String(useRuntimeConfig(event).managerBaseUrl).replace(
+		/\/+$/,
+		"",
+	);
 	const query = getQuery(event);
 	const params = new URLSearchParams();
 	if (typeof query.from === "string" && query.from)
@@ -21,7 +24,9 @@ export default defineEventHandler(async (event) => {
 	);
 
 	try {
-		return await $fetch(`${TIMETABLE_URL}${suffix}`, { timeout: 5000 });
+		return await $fetch(`${base}/api/public/timetable${suffix}`, {
+			timeout: 5000,
+		});
 	} catch {
 		// A schedule outage must not break the page: callers hide their surface.
 		return {

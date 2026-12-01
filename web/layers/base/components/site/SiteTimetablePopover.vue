@@ -4,6 +4,7 @@ import {
 	entrySubline,
 	fetchTimetable,
 	isLiveEntry,
+	localDateKey,
 	scheduleTime,
 	type TimetableEntry,
 	upcoming,
@@ -61,7 +62,7 @@ function expand() {
 function go(entry: TimetableEntry) {
 	// Same rule as the strip: no manager route, open the day in the popup.
 	close();
-	openPopup("day", new Date(entry.startsAt).toISOString().slice(0, 10));
+	openPopup("day", localDateKey(new Date(entry.startsAt)));
 }
 
 function onDocumentClick(event: MouseEvent) {
