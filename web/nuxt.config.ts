@@ -83,6 +83,17 @@ export default defineNuxtConfig({
 		"@vueuse/nuxt",
 		"@nuxtjs/i18n",
 		"@nuxtjs/sitemap",
+		// The design lab and the demo set are prototypes (DESIGN.md §1). They
+		// stay available under `pnpm web:dev`; production builds drop their
+		// routes, including the /de variants.
+		(_options, nuxt) => {
+			if (nuxt.options.dev) return;
+			const devOnly = /^(\/de)?\/(design-lab|demo\/set)$/;
+			nuxt.hook("pages:extend", (pages) => {
+				const kept = pages.filter((page) => !devOnly.test(page.path));
+				pages.splice(0, pages.length, ...kept);
+			});
+		},
 	],
 
 	sanity: {

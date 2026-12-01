@@ -1,5 +1,6 @@
 /**
- * Port of the generator in /public/generative-playground.html.
+ * Port of the generator in web/scripts/generative-playground.html, a local
+ * tool: open the file in a browser.
  *
  * The playground stays the tuning surface; this module uses the same rules so
  * the lab can draw a fresh form on every page load without shipping a canvas.
