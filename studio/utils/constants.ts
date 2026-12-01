@@ -8,7 +8,12 @@ const DOCUMENTS = [...documents.map((schema) => schema.name)];
 
 const PAGES = [...SINGLETONS, ...DOCUMENTS];
 
-export const LOCKED_DOCUMENT_TYPES = [...SINGLETONS, ...SETTINGS, "media.tag"];
+export const LOCKED_DOCUMENT_TYPES = [
+  ...SINGLETONS,
+  ...SETTINGS,
+  "media.tag",
+  "media.folder",
+];
 
 export const PAGE_REFERENCES = PAGES.map((type) => ({
   type,
