@@ -1,4 +1,4 @@
-﻿import { usePlayerStore } from "~/stores/playerStore";
+import { usePlayerStore } from "~/stores/playerStore";
 import { toSetPlayable } from "~~/layers/base/utils/setPlayable";
 import { clampWaveformSamples } from "~~/layers/base/utils/waveform";
 import { useSoundCloudEngine } from "./useSoundCloudEngine";

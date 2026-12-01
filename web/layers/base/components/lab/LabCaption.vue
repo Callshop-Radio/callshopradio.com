@@ -187,7 +187,7 @@ const teaserBlocks = computed(() => {
 
 <style lang="postcss" scoped>
 .lab-caption {
-  --lab-caption-gap: 0.5rem;
+  --lab-caption-gap: 0.5rem;
   display: flex;
   flex-direction: column;
   gap: var(--lab-caption-gap);
@@ -401,7 +401,8 @@ const teaserBlocks = computed(() => {
     height: 100%;
     padding-left: var(--base-margin);
     border-left: 1px solid
-      color-mix(in srgb, var(--color-text) 18%, transparent);  }
+      color-mix(in srgb, var(--color-text) 18%, transparent);
+  }
 
   &--overlay {
     width: min(22rem, 86%);

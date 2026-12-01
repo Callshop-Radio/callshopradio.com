@@ -1,4 +1,4 @@
-﻿import { watch } from "vue";
+import { watch } from "vue";
 import { usePlayerStore } from "~/stores/playerStore";
 import { nextMilestones } from "~~/layers/base/utils/player";
 
