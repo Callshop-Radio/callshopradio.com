@@ -214,9 +214,6 @@ importers:
       nuxt:
         specifier: ^4.7.1
         version: 4.7.1(d2c72ae7eaed40f5e0c21f3d91b5e8ce)
-      nuxt-gtag:
-        specifier: ^4.1.0
-        version: 4.1.0(magicast@0.5.5)
       postcss:
         specifier: ^8.5.28
         version: 8.5.28
@@ -7881,9 +7878,6 @@ packages:
 
   nuxt-define@1.0.0:
     resolution: {integrity: sha512-CYZ2WjU+KCyCDVzjYUM4eEpMF0rkPmkpiFrybTqqQCRpUbPt2h3snswWIpFPXTi+osRCY6Og0W/XLAQgDL4FfQ==}
-
-  nuxt-gtag@4.1.0:
-    resolution: {integrity: sha512-2TL7RUA8N8NYGbY4UZ9IqKyMZMgO9cCGu6yqadUU8RF+Y81PXI+k+1giIA11XXStaJoGXaXeNsBUIJXn1tUy3A==}
 
   nuxt-site-config-kit@4.2.3:
     resolution: {integrity: sha512-xAU061MrxDlv1CjHjP9+Qg3mAdKxQgO9sFzoy+LblKW+DDLRMGjaEIna/QUk0F0kWzhrf4dSpOVTW8OZv26xVg==}
@@ -20001,15 +19995,6 @@ snapshots:
       boolbase: 1.0.0
 
   nuxt-define@1.0.0: {}
-
-  nuxt-gtag@4.1.0(magicast@0.5.5):
-    dependencies:
-      '@nuxt/kit': 4.4.8(magicast@0.5.5)
-      defu: 6.1.7
-      pathe: 2.0.3
-      ufo: 1.6.4
-    transitivePeerDependencies:
-      - magicast
 
   nuxt-site-config-kit@4.2.3(magic-string@1.4.5)(magicast@0.5.5)(oxc-parser@0.141.0)(rolldown@1.3.4)(unplugin@3.7.0(esbuild@0.28.1)(rolldown@1.3.4)(rollup@4.69.2)(vite@8.3.8(@types/node@26.6.11)(esbuild@0.28.1)(jiti@2.7.0)(terser@5.51.4)(tsx@4.22.4)(yaml@2.9.0))(webpack@5.98.0(cssnano@8.0.2(postcss@8.5.28))(esbuild@0.28.1)(lightningcss@1.33.0)(postcss@8.5.28)))(vue@3.5.43(typescript@6.0.3)):
     dependencies:
