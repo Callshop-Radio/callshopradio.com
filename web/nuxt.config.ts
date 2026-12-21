@@ -1,10 +1,12 @@
 import { getPageSlugs } from "./lib/fetch-page-slugs";
 
-// Only a build of `main` is the public site (callshopradio.com). Every other
-// build, `develop` on callshopradio.live and deploy previews included, must stay
-// out of search engines. Netlify sets BRANCH during the build; a build without
-// it (local) counts as not public.
-const indexable = process.env.BRANCH === "main";
+// Only the production build of `main` is the public site (callshopradio.com).
+// Every other build must stay out of search engines: `develop` on
+// callshopradio.live and callshopradio.netlify.app, branch deploys such as
+// main--callshopradio.netlify.app, deploy previews. Netlify sets BRANCH and
+// CONTEXT during the build; a build without them (local) counts as not public.
+const indexable =
+	process.env.BRANCH === "main" && process.env.CONTEXT === "production";
 const noindex = "noindex, nofollow, noarchive";
 
 export default defineNuxtConfig({
