@@ -55,7 +55,17 @@ export default defineNuxtConfig({
 					name: "viewport",
 					content: "width=device-width, initial-scale=1, viewport-fit=cover",
 				},
-				...(indexable ? [] : [{ name: "robots", content: noindex }]),
+				...(indexable
+					? []
+					: [
+							{ name: "robots", content: noindex },
+							// Google Search Console ownership of https://callshopradio.live/,
+							// used to remove the development site from the index.
+							{
+								name: "google-site-verification",
+								content: "RCTnSsEOVuQwgDeCL4XWjRe6lOYJ-Q8h-8qX5MfD-BU",
+							},
+						]),
 			],
 			link: [
 				// Preload above-the-fold faces (body + nav/track-name) so text swaps in fast
