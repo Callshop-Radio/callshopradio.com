@@ -59,11 +59,20 @@ export default defineNuxtConfig({
 					? []
 					: [
 							{ name: "robots", content: noindex },
-							// Google Search Console ownership of https://callshopradio.live/,
+							// Google Search Console ownership of https://callshopradio.live/
+							// and https://callshopradio.netlify.app/ (one tag per property),
 							// used to remove the development site from the index.
 							{
+								// Own key: the head manager keeps only one meta per name otherwise.
+								key: "gsv-live",
 								name: "google-site-verification",
 								content: "RCTnSsEOVuQwgDeCL4XWjRe6lOYJ-Q8h-8qX5MfD-BU",
+							},
+							{
+								// Own key: the head manager keeps only one meta per name otherwise.
+								key: "gsv-netlify-app",
+								name: "google-site-verification",
+								content: "z3YYorELitd_9b5fJemT2DYf4hPKb1ZqidhQTzowiiM",
 							},
 						]),
 			],
