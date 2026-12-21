@@ -1,5 +1,14 @@
 import { getPageSlugs } from "./lib/fetch-page-slugs";
 
+// Only the production build of `main` is the public site (callshopradio.com).
+// Every other build must stay out of search engines: `develop` on
+// callshopradio.live and callshopradio.netlify.app, branch deploys such as
+// main--callshopradio.netlify.app, deploy previews. Netlify sets BRANCH and
+// CONTEXT during the build; a build without them (local) counts as not public.
+const indexable =
+	process.env.BRANCH === "main" && process.env.CONTEXT === "production";
+const noindex = "noindex, nofollow, noarchive";
+
 export default defineNuxtConfig({
 	// TODO: Remove this once Nuxt 4 has launched
 	future: {
@@ -46,6 +55,17 @@ export default defineNuxtConfig({
 					name: "viewport",
 					content: "width=device-width, initial-scale=1, viewport-fit=cover",
 				},
+				...(indexable
+					? []
+					: [
+							{ name: "robots", content: noindex },
+							// Google Search Console ownership of https://callshopradio.live/,
+							// used to remove the development site from the index.
+							{
+								name: "google-site-verification",
+								content: "RCTnSsEOVuQwgDeCL4XWjRe6lOYJ-Q8h-8qX5MfD-BU",
+							},
+						]),
 			],
 			link: [
 				// Preload above-the-fold faces (body + nav/track-name) so text swaps in fast
@@ -318,6 +338,9 @@ export default defineNuxtConfig({
 	},
 
 	routeRules: {
+		// Outside `main` every response tells crawlers to stay away (see `indexable`).
+		...(indexable ? {} : { "/**": { headers: { "X-Robots-Tag": noindex } } }),
+
 		// === Account pages: never cached, always SSR (personal data) ===
 		"/konto": {
 			isr: false,
